@@ -113,18 +113,8 @@ for d_ind = 1 : length(dataset)
 end
 
 function normX = data_normalize(X, flag, n_samples)
-% z-score
-if flag == 1
-    for  j = 1:n_samples
-        normItem = std(X(j,:));
-        if (0 == normItem)
-            normItem = eps;
-        end
-        normX(j,:) = (X(j,:) - mean(X(j,:)))/normItem;
-    end
-end
 % unit l2-norm
-if flag == 2
+if flag == 1
     tX = X;
     for j=1:n_samples
         tX(j,:) = tX(j,:)/(eps + norm(tX(j,:),2));
@@ -132,7 +122,7 @@ if flag == 2
     normX = tX;
 end 
 % 0-1
-if flag == 3
+if flag == 2
     normX = X./(max(max(X))+eps);
 end
 
